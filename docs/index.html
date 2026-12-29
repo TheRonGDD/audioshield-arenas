@@ -82,6 +82,7 @@
         <tr><td><code>DANCE</code></td><td>How hard the bears, lollipops and trees move. 0 is calm.</td></tr>
         <tr><td><code>COLOUR</code></td><td>Colour strength. Lower is more pastel.</td></tr>
         <tr><td><code>VISIBILITY</code></td><td>Sugar haze. 120 is dreamy, 500 is crisp.</td></tr>
+        <tr><td><code>FAR_GREEN</code></td><td>How bright far-away green orbs are. 0.5 matches them up close, lower is darker.</td></tr>
       </table>
     </div>
     <div class="pics">
@@ -180,6 +181,7 @@ SetScene{ fogenabled = true, fogdensity = packedKnobs, ... }</code></pre>
     <div class="fix"><p><b>Two lollipops hid the orbs</b></p><p>The first fix cleared everything out of the orb area, and the valley looked empty. So everything went back and only those two moved. One more lollipop and two clouds followed after the next test.</p></div>
     <div class="fix"><p><b>The gas giant was too much</b></p><p>The first starship sky had a huge planet and twice the light. It fought with everything else for attention. Now the planet is small and far off, and the deck is about half as bright.</p></div>
     <div class="fix"><p><b>Boulders drifted through the orbs</b></p><p>The check only looked at where things started, not where they went. Each boulder now has its whole route tested.</p></div>
+    <div class="fix"><p><b>Green orbs came in lime, then popped dark</b></p><p>The candy orbs were made darker to stand out from all the pastel. But the game draws distant orbs as flat dots and forces them to full brightness, so dark green showed up as lime until it got close. The arena now has an invisible filter around the player that finds that lime in the distance and darkens it to match.</p></div>
 
     <h3>Build them yourself</h3>
     <p>The full source is <a href="https://github.com/TheRonGDD/audioshield-arenas">on GitHub</a>. You need Windows with Git Bash, Python 3.12, Blender 4.3 and Unity 2017.4.33f1. Then, for any of the three:</p>

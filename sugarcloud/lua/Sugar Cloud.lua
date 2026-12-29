@@ -8,6 +8,7 @@ SUNLIGHT   = 1.0   -- overall brightness (0.8 = softer on the eyes, 1.2 = bright
 DANCE      = 1.0   -- how hard the bears, lollipops and trees move to the music (0 = calm)
 COLOUR     = 1.0   -- colour strength (0.8 = more pastel, 1.2 = more vivid)
 VISIBILITY = 260   -- sugar haze: lower is dreamier (120), higher is crisper (500)
+FAR_GREEN  = 0.5   -- how bright the green orbs are while still far away (0.5 = same as up close, lower = darker, 1 = the game's own lime)
 
 -----------------------------------------
 --  knob plumbing: the arena's shaders --
@@ -19,10 +20,13 @@ function knob(v, lo)
 	if v > 99 then v = 99 end
 	return v
 end
+-- the game shows far-away orbs at full brightness; a filter in the bundle darkens the green ones by this much
+farGreen = math.floor(math.max(0, math.min(FAR_GREEN, 0.99)) * 255 + 0.5)
 packedKnobs = knob(SUNLIGHT, 4) + 100 * knob(DANCE, 0) + 10000 * knob(COLOUR, 1)
 
--- crisp high-contrast candy-pop orbs against the pastel scenery
-candyColors = { {28, 150, 255, 255}, {255, 52, 110, 255}, {140, 48, 240, 255} }
+-- deep orbs stand out from the pastel scenery: dark green, deep red, dark purple
+-- (first set was {28, 150, 255, 255}, {255, 52, 110, 255}, {140, 48, 240, 255})
+candyColors = { {0, 85, 30, 255}, {205, 0, 10, 255}, {70, 0, 130, 255} }
 SetOrbColors(candyColors)
 SetShieldColors(candyColors)
 SetSparkColors(candyColors)
@@ -175,7 +179,7 @@ SetScene{
 	heightcorrection = "lower_orbs",
 
 	fogenabled = true,
-	fogcolor = {240, 196, 214, 255},
+	fogcolor = {240, 196, 214, farGreen}, -- the last number is not fog: it carries FAR_GREEN to the bundle
 	fogdensity = packedKnobs, -- not a real density: linear fog ignores it, the arena shaders decode it
 	fogstart = 52,
 	fogend = VISIBILITY,

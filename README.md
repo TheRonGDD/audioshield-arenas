@@ -54,6 +54,7 @@ After the first build, `./build_abyss.sh previews` (or `build_sugar.sh`, `build_
 * **Settings from Lua.** `UpdateMaterial` cannot reach materials in a bundle. Linear fog ignores `fogdensity`, so it can carry numbers to your shaders in `unity_FogParams.y`.
 * **Sky.** `SetSkybox{skysphere=...}` turns on a real sphere with a 20 km radius that writes depth. Draw your own sky nearer than that or it will be hidden.
 * **Orbs.** From the player they fill about 47 degrees to each side and 3 to 28 degrees above the horizon, out past 240 m. Keep big, close things out of that area, including things that move.
+* **Orb colours.** Beyond roughly 9 to 17 m the game draws orbs as flat sprites and forces the colour to full brightness, so a dark orb arrives bright and then pops dark. A colour with one channel at 255 does not change. `SugarFarOrbs.shader` in Sugar Cloud shows how to darken the far ones from inside a bundle.
 * **Shaders in Unity 2017.** `CGPROGRAM` must not be on line 1 of a `.shader` file, and `ReadPixels` returns garbage for `RFloat`, so use `RGBAFloat`.
 
 ## Credits
