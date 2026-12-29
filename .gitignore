@@ -1,0 +1,7 @@
+build/
+source_assets/
+skins/
+release/
+renders/
+__pycache__/
+*.pyc

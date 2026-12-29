@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three custom arenas for Audioshield</title>
+<meta name="description" content="An ocean trench, a candy valley and a starship deck for the VR game Audioshield. Look around in 360 degrees, download them, and see how they were made.">
+<meta property="og:title" content="Three custom arenas for Audioshield">
+<meta property="og:description" content="An ocean trench, a candy valley and a starship deck. Look around, download them, and see how they were made.">
+<meta property="og:image" content="https://therongdd.github.io/audioshield-arenas/img/share.jpg">
+<meta property="og:url" content="https://therongdd.github.io/audioshield-arenas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='9' fill='%232d8cff'/><circle cx='21' cy='16' r='9' fill='%23ff4a26' fill-opacity='.85'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Three custom arenas for Audioshield</h1>
+    <p>An ocean trench, a candy valley and the deck of a starship. Drag the picture to look around from where the player stands, or go to <a href="#install" style="color:#9fc3ff">install</a> or <a href="#how" style="color:#9fc3ff">how they were made</a>.</p>
+  </div>
+</header>
+
+<main>
+<section class="view" id="look" aria-label="360 degree view of the arenas">
+  <canvas id="gl" tabindex="0" role="img" aria-label="360 degree view. Drag, or use the arrow keys, to look around."></canvas>
+  <canvas id="lines" aria-hidden="true"></canvas>
+  <p id="status" role="status"></p>
+  <div class="bar">
+    <div>
+      <button type="button" data-arena="abyss" aria-pressed="true">Abyss</button>
+      <button type="button" data-arena="sugarcloud" aria-pressed="false">Sugar Cloud</button>
+      <button type="button" data-arena="starship" aria-pressed="false">Starship Deck</button>
+    </div>
+    <div>
+      <button type="button" id="orbs" aria-pressed="false">Show orb paths</button>
+      <button type="button" id="full">Full screen</button>
+    </div>
+  </div>
+</section>
+
+<section class="arena abyss" id="abyss">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Abyss</h2>
+        <p class="sub">A sandy ledge over a deep-sea trench</p>
+        <p>The only real light comes from a Nautilus-style submarine hovering above and behind you. Its searchlight covers the ledge and not much more. Past that, a giant squid, a sea serpent and a 20 metre shark move at the edge of what you can see.</p>
+        <p>Fish dart to the music, crabs work their way across the sand, and jellyfish pulse with the song.</p>
+        <div class="act"><a class="btn" href="https://github.com/TheRonGDD/audioshield-arenas/releases/latest/download/Abyss.zip">Download Abyss (118 MB)</a><a href="#look" data-look="abyss">Look around</a></div>
+      </div>
+      <table>
+        <caption>Settings in Abyss.lua</caption>
+        <tr><td><code>LAMP_BRIGHTNESS</code></td><td>The searchlight and its beam. 0 turns it off.</td></tr>
+        <tr><td><code>LAMP_SPREAD</code></td><td>Width of the pool of light around you.</td></tr>
+        <tr><td><code>WATER_BRIGHTNESS</code></td><td>Glow of the open water. Higher makes the silhouettes clearer.</td></tr>
+        <tr><td><code>VISIBILITY</code></td><td>Metres you can see. 60 is murky, 220 is clear.</td></tr>
+      </table>
+    </div>
+    <div class="pics">
+      <figure><img src="img/abyss_behind_nautilus.jpg" width="1280" height="960" loading="lazy" alt="A submarine with a bright searchlight hanging in dark water"><figcaption>The submarine, if you turn around.</figcaption></figure>
+      <figure><img src="img/abyss_forward.jpg" width="1280" height="960" loading="lazy" alt="Glowing jellyfish in front of the dark shape of a giant squid"><figcaption>Straight ahead, with the squid behind the jellyfish.</figcaption></figure>
+      <figure><img src="img/abyss_shoe_prints.jpg" width="1280" height="960" loading="lazy" alt="Two shoe prints pressed into the sand"><figcaption>Two shoe prints show where to stand. There is no railing.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="arena candy" id="sugar-cloud">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Sugar Cloud</h2>
+        <p class="sub">A giant frosted cookie in a candy valley at golden hour</p>
+        <p>See-through gummy bears dance on the beat around you, and one of them is 5.6 metres tall. A syrup river runs past on the left under a waffle bridge. Behind you is a gingerbread house with cotton candy smoke coming out of the chimney.</p>
+        <p>The trees and clouds are cotton candy too, with fuzz you can see up close.</p>
+        <div class="act"><a class="btn" href="https://github.com/TheRonGDD/audioshield-arenas/releases/latest/download/Sugar-Cloud.zip">Download Sugar Cloud (86 MB)</a><a href="#look" data-look="sugarcloud">Look around</a></div>
+      </div>
+      <table>
+        <caption>Settings in Sugar Cloud.lua</caption>
+        <tr><td><code>SUNLIGHT</code></td><td>Overall brightness. 0.8 is easier on the eyes.</td></tr>
+        <tr><td><code>DANCE</code></td><td>How hard the bears, lollipops and trees move. 0 is calm.</td></tr>
+        <tr><td><code>COLOUR</code></td><td>Colour strength. Lower is more pastel.</td></tr>
+        <tr><td><code>VISIBILITY</code></td><td>Sugar haze. 120 is dreamy, 500 is crisp.</td></tr>
+      </table>
+    </div>
+    <div class="pics">
+      <figure><img src="img/sugar_cloud_forward.jpg" width="1280" height="960" loading="lazy" alt="Candy valley with a river, bridge, balloons, lollipops and gummy bears"><figcaption>The valley from the cookie.</figcaption></figure>
+      <figure><img src="img/sugar_cloud_house.jpg" width="1280" height="960" loading="lazy" alt="Gingerbread house with a giant red gummy bear beside it"><figcaption>The gingerbread house and the big bear.</figcaption></figure>
+      <figure><img src="img/sugar_cloud_gummy_bear_closeup.jpg" width="1280" height="960" loading="lazy" alt="Close view of a translucent green gummy bear"><figcaption>Light passes through the bears and tints their shadows.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="arena ship" id="starship-deck">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Starship Deck</h2>
+        <p class="sub">The open flight deck of a cruiser in the void</p>
+        <p>You stand on a round landing pad with armour plating running off into black space. The bridge tower rises behind you with its crew in the windows. Fighters pass overhead, escorts hold formation and ice boulders drift by.</p>
+        <p>It is kept dark on purpose. Engines, deck lamps and windows follow the song, so the music does a lot of the lighting.</p>
+        <div class="act"><a class="btn" href="https://github.com/TheRonGDD/audioshield-arenas/releases/latest/download/Starship-Deck.zip">Download Starship Deck (66 MB)</a><a href="#look" data-look="starship">Look around</a></div>
+      </div>
+      <table>
+        <caption>Settings in Starship Deck.lua</caption>
+        <tr><td><code>BRIGHTNESS</code></td><td>Everything at once. 0.8 is moodier, 1.3 is brighter.</td></tr>
+        <tr><td><code>MUSIC</code></td><td>How hard the lights follow the song. Try 1.5 for more pulse.</td></tr>
+        <tr><td><code>SPEED</code></td><td>How fast ice and dust stream past. 0 is parked.</td></tr>
+        <tr><td><code>NEBULA</code></td><td>Colour in space. 0 is black sky with stars, 4 is colourful.</td></tr>
+      </table>
+    </div>
+    <div class="pics">
+      <figure><img src="img/starship_behind_bridge_tower.jpg" width="1280" height="960" loading="lazy" alt="Tall bridge tower with lit windows above a dark deck"><figcaption>The bridge tower behind you.</figcaption></figure>
+      <figure><img src="img/starship_overview.jpg" width="1280" height="960" loading="lazy" alt="The whole cruiser seen from outside among asteroids and escort ships"><figcaption>The whole ship, from outside.</figcaption></figure>
+      <figure><img src="img/starship_deck_detail.jpg" width="1280" height="960" loading="lazy" alt="Armour plates, lamps and machinery on the deck"><figcaption>Deck detail near the pad.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p style="margin-top:1rem">You need Audioshield on Steam for Windows. The arenas sit beside the ones that came with the game and do not replace anything.</p>
+    <ol>
+      <li>Download an arena above and unzip it.</li>
+      <li>In Steam, right-click Audioshield, choose Manage, then Browse local files. Open the <code>skins</code> folder and move the arena's folder into it.</li>
+      <li>Open the arena's folder and run <code>finish_install.cmd</code>. It copies four small orb files from the game's own Stage Dive arena, because those files belong to the game and are not in the download. Windows may warn you about a downloaded script. If you would rather not run it, copy <code>Sphere_32x16.obj</code>, <code>CornerSpheresFat.obj</code>, <code>DuckTriangle1.obj</code> and <code>White.png</code> from <code>skins\Stage Dive</code> yourself.</li>
+      <li>Restart Audioshield and pick the arena.</li>
+    </ol>
+    <p>To change a setting, open the arena's <code>.lua</code> file in Notepad, edit the number near the top, save, and restart the song. To remove an arena, delete its folder.</p>
+    <p>The arenas have been played on one gaming PC. Frame rate has not been measured on other cards, so if one runs badly for you, please <a href="https://github.com/TheRonGDD/audioshield-arenas/issues">open an issue</a> and say what you have.</p>
+  </div>
+</section>
+
+<section class="plain how" id="how">
+  <div class="wrap">
+    <h2>How they were made</h2>
+    <p style="margin-top:1rem">I described the arenas, play tested them in the headset and said what was wrong. Claude, Anthropic's AI, wrote the code. Nobody opened a modelling program: the ships, bears, fish and terrain are all built by Python scripts, and the only outside art is a set of free rock scans and textures from Poly Haven in Abyss.</p>
+
+    <h3>1. Getting into the game</h3>
+    <p>Audioshield loads any folder it finds in <code>skins</code>. Each has a Lua file that sets the sky, lights and orbs. The stock arenas build their scenery from simple meshes in that file, but Lua can also load a Unity asset bundle, and a bundle can carry its own shaders. So each arena is one bundle and a short Lua file:</p>
+<pre><code>CreateObject{
+	name = "starship_arena",
+	gameobject = {
+		assetBundle = "starship.unity3d",
+		prefabKeepExistingMaterial = true,
+		layer = 13,
+		transform = {pos = {x=0, y=0, z=0}, rot = {x=0, y=0, z=0}, scale = {x=1, y=1, z=1}}
+	}
+}</code></pre>
+    <p>The game was built with Unity 2017.4.33f1, so the bundles are built with that same version.</p>
+
+    <h3>2. Building the models with Python</h3>
+    <p>NumPy scripts write every vertex. The gummy bear is a maths formula for a soft, fused shape that gets turned into a mesh, which is why it looks moulded. The cruiser is a hull outline covered in plates, vents and turrets placed by rule. Shoe prints are pressed into the ground mesh so they have real depth in VR.</p>
+    <div class="scroll"><table class="num">
+      <tr><th scope="col">Arena</th><th scope="col">Triangles</th><th scope="col">Meshes</th><th scope="col">Custom shaders</th></tr>
+      <tr><td>Abyss</td><td>1.74 million</td><td>26</td><td>12</td></tr>
+      <tr><td>Sugar Cloud</td><td>3.54 million</td><td>14</td><td>7</td></tr>
+      <tr><td>Starship Deck</td><td>1.76 million</td><td>10</td><td>7</td></tr>
+    </table></div>
+
+    <h3>3. Lighting before the game runs</h3>
+    <p>Soft light and bounce light are too slow to work out live in VR, so Blender Cycles ray traces them once and the result is stored in the mesh. In Sugar Cloud that includes the sun, its shadows and the pink light bouncing off the ground. Everything past 100 metres there is an 8K panorama.</p>
+    <p>Starship Deck keeps its sun live, with two shadow maps made in advance. Abyss works out the searchlight live, because the submarine bobs and the beam has to move with it.</p>
+
+    <h3>4. Movement and music</h3>
+    <p>All the animation runs in shaders on the graphics card. A bear's vertices know which bear they belong to and which dance it does, so the whole crowd is one mesh.</p>
+    <p>For the music, the bundle includes empty copies of two of the game's own components, <code>FFT_GPUSender</code> and <code>SetMaterialColor</code>. When the bundle loads, the real ones take over and hand the live sound spectrum to the shaders.</p>
+    <p>Lua cannot talk to a bundle's shaders directly, so the settings travel through the fog. With linear fog Unity ignores the density number, which leaves it free to carry three settings:</p>
+<pre><code>packedKnobs = knob(BRIGHTNESS, 4) + 100 * knob(MUSIC, 0) + 10000 * knob(SPEED, 0)
+SetScene{ fogenabled = true, fogdensity = packedKnobs, ... }</code></pre>
+
+    <h3>5. Staying out of the way of the orbs</h3>
+    <p>Orbs do not come straight at you. They swing out as far as 100 metres to the side and 75 metres up, then close in. From the player's spot that covers about 47 degrees to each side and 3 to 28 degrees above the horizon. Anything big and close in that area hides them.</p>
+    <figure class="wide"><img src="img/orb_zone.jpg" width="1280" height="960" loading="lazy" alt="The candy valley with a blue zone above the horizon and white curves showing how orbs fly in"><figcaption>Blue shows where orbs spend their time, and the white lines are sample paths. You can turn the paths on in the 360 view at the top. The script that works this out is <a href="https://github.com/TheRonGDD/audioshield-arenas/blob/main/scripts/orbpath.py">orbpath.py</a>.</figcaption></figure>
+
+    <h3>What play testing changed</h3>
+    <div class="fix"><p><b>The sky was missing in the game</b></p><p>It looked right in every preview. The game puts its own sky on a sphere with a 20 km radius, and ours was drawn further away, behind it. Drawing at 8 km fixed it. The previews now include a copy of the game's sphere so the same mistake shows up early.</p></div>
+    <div class="fix"><p><b>Two lollipops hid the orbs</b></p><p>The first fix cleared everything out of the orb area, and the valley looked empty. So everything went back and only those two moved. One more lollipop and two clouds followed after the next test.</p></div>
+    <div class="fix"><p><b>The gas giant was too much</b></p><p>The first starship sky had a huge planet and twice the light. It fought with everything else for attention. Now the planet is small and far off, and the deck is about half as bright.</p></div>
+    <div class="fix"><p><b>Boulders drifted through the orbs</b></p><p>The check only looked at where things started, not where they went. Each boulder now has its whole route tested.</p></div>
+
+    <h3>Build them yourself</h3>
+    <p>The full source is <a href="https://github.com/TheRonGDD/audioshield-arenas">on GitHub</a>. You need Windows with Git Bash, Python 3.12, Blender 4.3 and Unity 2017.4.33f1. Then, for any of the three:</p>
+<pre><code>git clone https://github.com/TheRonGDD/audioshield-arenas
+cd audioshield-arenas
+py -m pip install numpy scipy pillow scikit-image OpenEXR requests
+SPP=16 ./starship/make_all.sh     # quick draft. Leave out SPP=16 for full quality</code></pre>
+    <p>The code is under the MIT licence, so use any of it for your own arena. The <a href="https://github.com/TheRonGDD/audioshield-arenas#notes-for-making-your-own">notes in the README</a> list what we learned about the game's Lua and Unity setup.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Pictures here are preview renders of the finished bundles, not headset captures. Rock scans and ground textures in Abyss are CC0 from <a href="https://polyhaven.com">Poly Haven</a>. The page is set in Barlow.</p>
+    <p>This is a fan project. Audioshield is made by Dylan Fitterer, who has no part in it.</p>
+  </div>
+</footer>
+<script src="view.js"></script>
+</body>
+</html>
